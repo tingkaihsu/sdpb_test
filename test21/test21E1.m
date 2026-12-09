@@ -11,10 +11,12 @@ mA = 0; mB = 0;
 npts = 150; prec = 1000; workPrec = prec + 40;
 spins = Select[Join[Range[0, 200], Flatten[{#, # + 1} & /@ {400, 1000, 10000, 50000}]], EvenQ];
 mgapSq = 1;
+
 xRatio = If[Length[$ScriptCommandLine] >= 2, ToExpression[$ScriptCommandLine[[2]]], 0];
 boundType = If[Length[$ScriptCommandLine] >= 3, $ScriptCommandLine[[3]], "upper"];
 maxDegree = If[Length[$ScriptCommandLine] >= 4, ToExpression[$ScriptCommandLine[[4]]], 4];
 dim = If[Length[$ScriptCommandLine] >= 5, ToExpression[$ScriptCommandLine[[5]]], 8];
+
 If[!NumericQ[xRatio] || !TrueQ[Im[xRatio] == 0] || !FreeQ[xRatio, _Real] ||
    !MemberQ[{"upper", "lower"}, boundType] || !IntegerQ[maxDegree] || maxDegree < 0 ||
    !IntegerQ[dim] || dim < 4, Print["Use exact xA, upper/lower, nonnegative degree, D >= 4."]; Exit[1]];
