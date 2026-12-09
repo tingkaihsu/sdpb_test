@@ -50,7 +50,7 @@ m2sq   = 1;        (* X2, units m2 = 1                                    *)
 J2     = 2;
 
 mgapSq = 166/100;        (* neutral continuum M^2 >= mgapSq, J even             *)
-mcSq   = 1;        (* charged continuum M^2 >= mcSq,   all J              *)
+mcSq   = 4/5;        (* charged continuum M^2 >= mcSq,   all J              *)
 
 boundType = "upper";   (* "upper" or "lower"                              *)
 
